@@ -4,6 +4,13 @@
 -- Aman dijalankan ulang: tablespace dan user hanya dibuat kalau belum ada.
 SET VERIFY OFF FEEDBACK OFF
 WHENEVER SQLERROR EXIT FAILURE
+-- Berhenti kalau dijalankan dari SQL Developer (login ALP_DEV), bukan SYSDBA di terminal
+BEGIN
+  IF SYS_CONTEXT('USERENV', 'SESSION_USER') <> 'SYS' THEN
+    RAISE_APPLICATION_ERROR(-20001, 'Script admin: jalankan lewat terminal dengan docker exec ... as sysdba (langkah 1.4), bukan dari SQL Developer.');
+  END IF;
+END;
+/
 ALTER SESSION SET CONTAINER = FREEPDB1;
 SET SERVEROUTPUT ON
 

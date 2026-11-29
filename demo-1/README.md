@@ -8,9 +8,10 @@ Semua perintah di bagian ini sama untuk Windows (PowerShell), macOS, dan Linux. 
 
 ## 1.1 Cek tools
 
-Buka terminal di folder `demo-1`, lalu jalankan:
+Terminal VS Code selalu terbuka di folder utama repo. Masuk dulu ke folder `demo-1`, lalu jalankan:
 
 ```bash
+cd demo-1
 docker --version
 docker images container-registry.oracle.com/database/free
 ```
@@ -144,4 +145,4 @@ Untuk menjalankan satu query saja, taruh kursor di query itu lalu tekan **Run St
 ## Tantangan tambahan Demo 1 (opsional)
 
 1. Buat satu query yang menampilkan tiga hal sekaligus: nama user yang sedang login, nama PDB, dan service name. Petunjuk: fungsi `SYS_CONTEXT` dengan namespace `'USERENV'` dan parameter `SESSION_USER`, `CON_NAME`, `SERVICE_NAME`; ambil dari tabel `dual`. Cocokkan hasilnya dengan status bar.
-2. Jalur cadangan tanpa VS Code: login ke database memakai SQL*Plus di dalam container (`docker exec -it oracle-alp sqlplus alp_dev@//localhost:1521/FREEPDB1`), jalankan query dari nomor 1, lalu keluar dengan `exit`.
+2. Jalur cadangan tanpa VS Code: login ke database memakai SQL*Plus di dalam container (`docker exec -it oracle-alp sqlplus alp_dev@//localhost:1521/FREEPDB1`), jalankan query dari nomor 1, lalu keluar dengan `exit`. Kolom `SYS_CONTEXT` tampil sangat lebar di SQL*Plus: sebelum query, ketik `COLUMN <alias> FORMAT A15` untuk tiap alias kolom (mis. `COLUMN login_sebagai FORMAT A15`).

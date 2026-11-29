@@ -21,7 +21,7 @@ Yang harus terlihat: 4 tabel di canvas, setiap tabel punya baris `PK` bergaris b
 ## 3.2 Hubungkan relasi
 
 1. Arahkan mouse ke ujung kanan baris `PK` di tabel sisi "satu" (mis. `branch_id` di `BRANCHES`), tarik garis ke ujung kiri baris `FK` di tabel sisi "banyak" (`branch_id` di `CUSTOMERS`). Kedua ujung garis menempel (titik hijau).
-2. Dengan garis masih terpilih, buka panel **Format** (ikon panel kanan di toolbar). Di bagian **Line**, ubah **Line Start** menjadi simbol dua garis tegak (`ERmandOne`, "tepat satu") dan **Line End** menjadi simbol crow's foot (`ERmany`, "banyak").
+2. Dengan garis masih terpilih, buka panel **Format** (ikon panel kanan di toolbar). Di bagian **Line**, ubah **Line Start** menjadi simbol dua garis tegak (`ERmandOne`, "one and only one") dan **Line End** menjadi simbol crow's foot (`ERmany`, "many").
 3. Ulangi untuk relasi lain. Foreign key selalu ada di tabel sisi "banyak".
 4. Simpan dengan **Ctrl+S** (Windows/Linux) atau **⌘S** (macOS).
 

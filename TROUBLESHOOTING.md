@@ -14,6 +14,9 @@
 | `ORA-12514: Cannot connect to database. Service FREEPDB is not registered with the listener` | Service name salah ketik | Service name harus `FREEPDB1` |
 | Koneksi ditolak di port 1521 tepat setelah `run` | Database belum siap | Tunggu status `(healthy)` di `docker ps` |
 | `docker: command not found` / `docker` tidak dikenali | Docker Desktop belum terpasang, atau terminal dibuka sebelum instalasi | Tutup dan buka lagi terminal; cek instalasi Docker Desktop |
+| `SP2-0310: unable to open file "/tmp/01-alp-dev.sql"` | `docker cp` dijalankan di luar folder `demo-1`, jadi `demo-1/setup/01-alp-dev.sql` tidak tersalin ke container | Ketik `exit`, `cd demo-1`, lalu ulangi `docker cp` dan `docker exec` di langkah 1.4 |
+| `ORA-20001: Script admin` atau `ORA-00942: table or view "SYS"."DBA_TABLESPACES" does not exist` saat membuka `demo-1/setup/01-alp-dev.sql` di SQL Developer | Script admin dijalankan sebagai `ALP_DEV` dari SQL Developer | Script ini hanya lewat terminal (langkah 1.4). Tutup tab file itu; `ALP_DEV` tidak berubah |
+| Di `ALP_DEV` muncul tabel `ANNOTATIONS_*$` dan `DBTOOLS$AI_READINESS_*` | Dibuat ekstensi SQL Developer saat node **AI Enrichment** atau panel **AI Readiness** dibuka | Abaikan; tidak memengaruhi Demo dan cek otomatis. Supaya tidak muncul, jangan buka kedua fitur itu |
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker Desktop belum dijalankan | Buka Docker Desktop, tunggu status running, ulangi perintah |
 | `permission denied while trying to connect to the Docker daemon socket` (Linux) | Docker Engine di Linux, user belum masuk group `docker` | Jalankan `sudo usermod -aG docker $USER`, logout lalu login lagi, ulangi perintah; atau pakai Docker Desktop for Linux |
 | `There are multiple default editors available for the resource.` saat membuka `.drawio.png` | VS Code punya dua editor untuk PNG (gambar biasa dan Draw.io) | Klik **Keep Draw.io (Binary)** |
