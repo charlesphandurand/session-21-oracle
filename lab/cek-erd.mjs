@@ -3,7 +3,7 @@
 //
 // Dijalankan di laptop dengan Node.js (versi yang sama dengan persiapan kelas), dari folder repo kelompok:
 //
-//     node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/kamus-data.md
+//     node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/data-dictionary.md
 //
 // Argumen kedua (kamus data) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
 // Script hanya membaca dua file itu: file tim dan database tidak diubah. Tanpa paket npm, hanya modul bawaan Node.
@@ -15,7 +15,7 @@ import { inflateRawSync, inflateSync } from 'node:zlib';
 const USAGE = `Cek otomatis ERD dan kamus data (Sesi 21).
 
 Pemakaian (dari folder repo kelompok):
-    node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/kamus-data.md
+    node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/data-dictionary.md
 
 Argumen kedua (kamus data) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
 Skor otomatis maksimal 80. Sisa 20 poin dinilai manual (lihat rubrik di README).`;

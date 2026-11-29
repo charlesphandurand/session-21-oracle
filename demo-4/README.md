@@ -6,7 +6,7 @@ Kerjakan 4.1-4.3: lengkapi kamus data. `BRANCHES` dan `CUSTOMERS` sudah terisi s
 
 ## 4.1 Samakan nama dan baca contoh
 
-Buka `latihan-kamus-data.md`. Bagian `BRANCHES` dan `CUSTOMERS` sudah lengkap: perhatikan cara menulis `Wajib diisi?`, `FK -> BRANCHES`, dan `CK:`. Samakan nama kolom di ERD dengan nama di file ini (nama baku untuk DDL sesi 22), lalu simpan ERD.
+Buka `latihan-data-dictionary.md`. Bagian `BRANCHES` dan `CUSTOMERS` sudah lengkap: perhatikan cara menulis `Wajib diisi?`, `FK -> BRANCHES`, dan `CK:`. Samakan nama kolom di ERD dengan nama di file ini (nama baku untuk DDL sesi 22), lalu simpan ERD.
 
 ## 4.2 Isi `ACCOUNTS` dan `TRANSACTIONS`
 
@@ -17,7 +17,7 @@ Ganti setiap `TODO` di kolom **Tipe Oracle**, **Wajib diisi?**, dan **Constraint
 Jalankan cek dengan dua file, ERD dan kamus:
 
 ```bash
-node ../lab/cek-erd.mjs ../demo-3/erd-tabungan-umkm.drawio.png latihan-kamus-data.md
+node ../lab/cek-erd.mjs ../demo-3/erd-tabungan-umkm.drawio.png latihan-data-dictionary.md
 ```
 
 Yang harus terlihat: baris 7 dan 8 bertambah sampai `27 dari 27 kolom` dan `Subtotal otomatis` `80 / 80` (jumlah kolom mengikuti ERD). Sebelum `TODO` diisi, ERD yang lengkap mendapat `12 dari 27 kolom` dan subtotal `69 / 80`: hanya `BRANCHES` dan `CUSTOMERS` yang sudah cocok.

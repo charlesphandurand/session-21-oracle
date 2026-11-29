@@ -13,7 +13,7 @@ Satu repo per kelompok. Nama kelompok ditulis huruf kecil tanpa spasi (mis. `gar
 | L.1 Daftar entity | Dari fitur MVP CP1, tulis 4-6 entity dan fitur yang memakainya, plus tabel user + role | 3 |
 | L.2 ERD kelompok | Gambar `docs/erd.drawio.png` dengan langkah 3.1-3.2 | 10 |
 | L.3 Peer review | Review ERD kelompok lain, tulis temuan; pemilik menyalin ke `docs/review.md` | 6 |
-| L.4 Kamus data | Isi `docs/kamus-data.md`, tulis `Tanggapan:` di `docs/review.md`, perbarui ERD dan kamus | 5 |
+| L.4 Kamus data | Isi `docs/data-dictionary.md`, tulis `Tanggapan:` di `docs/review.md`, perbarui ERD dan kamus | 5 |
 | L.5 Cek dan README | Jalankan `cek-erd.mjs`, push, mulai isi README | 3 |
 
 ## L.0 Buat repo kelompok dari template
@@ -27,13 +27,13 @@ Satu repo per kelompok. Nama kelompok ditulis huruf kecil tanpa spasi (mis. `gar
 git clone https://github.com/<akun-driver>/alp-<nama-kelompok>-db.git
 ```
 
-Yang harus terlihat: folder `docs/` berisi `kartu-tema.md`, `kamus-data.md`, `review.md`, dan folder `db/` berisi `00` sampai `07`.
+Yang harus terlihat: folder `docs/` berisi `kartu-tema.md`, `data-dictionary.md`, `review.md`, dan folder `db/` berisi `00` sampai `07`.
 
 ## L.1 Daftar entity dari fitur MVP
 
 Buka `docs/kartu-tema.md` untuk titik awal entity tema kelompok (contoh, bukan jawaban). Dari backlog MVP CP1, tulis 4-6 entity beserta fitur MVP yang memakainya. Setiap entity harus terkait minimal satu fitur. Relasi N:M (mis. satu pesanan berisi banyak produk) disiapkan tabel penghubungnya.
 
-**Kelompok dengan ERD starter.** Setelah kelompok memilih satu dari tujuh rekomendasi ide, instruktur memberikan PDF ide itu langsung ke kelompok: slide ide dan ERD starter. ERD starter adalah titik awal, boleh ditambah dan disesuaikan. Untuk L.1, cocokkan tabel di PDF dengan backlog MVP kelompok, lalu tulis tabel atau kolom yang perlu ditambah, diubah, atau dihapus.
+**Kelompok dengan ERD starter.** Setelah kelompok memilih satu dari tujuh rekomendasi ide, instruktur memberikan folder ide itu langsung ke kelompok: PDF ide (slide ide + ERD starter), `README.md`, dan folder `starter/docs/` (`erd.drawio.png` yang bisa diedit, kerangka `data-dictionary.md`, `product-brief.md`). Salin isi `starter/docs/` ke `docs/` repo kelompok; `erd.drawio.png` dan `data-dictionary.md` menimpa file template. Untuk L.1, cocokkan tabel di ERD starter dengan backlog MVP kelompok, lalu tulis tabel atau kolom yang perlu ditambah, diubah, atau dihapus.
 
 **Tabel user + role wajib masuk daftar** (`<awalan>_APP_USERS`): `username` unik, `password_hash`, `role` dengan nilai dibatasi, dan FK ke entity pemilik akun yang boleh kosong. Bentuknya ada di `docs/kartu-tema.md` dan di Tantangan tambahan Demo 3.
 
@@ -41,7 +41,7 @@ Buka `docs/kartu-tema.md` untuk titik awal entity tema kelompok (contoh, bukan j
 
 Buka `docs/erd.drawio.png` dari template. Isinya starter: tabel `AWALAN_APP_USERS` dan kotak catatan langkah. Ganti `AWALAN_` dengan awalan kelompok, lengkapi tabel user, lalu tambahkan entity tema dengan langkah 3.1-3.2 di Demo 3. Hapus kotak catatan setelah selesai. Driver menggambar, anggota lain membaca teks kebutuhan dan membantu menentukan kolom. Pakai nama kolom `snake_case` dan tipe Oracle. ERD dilanjutkan setelah kelas bila belum selesai.
 
-**Kelompok dengan ERD starter:** gambar ulang ERD dari PDF di `docs/erd.drawio.png`, karena `cek-erd.mjs` membaca diagram Draw.io di dalam PNG, sedangkan gambar dari PDF tidak bisa dibaca. Awalan tabel boleh mengikuti PDF. Terapkan perubahan dari L.1, lalu tulis setiap perubahan di `docs/review.md` bagian "Perubahan dari starter": apa yang diubah dan alasannya. Tahap berikutnya (DDL di Oracle, sesi 22-23) dibangun dari ERD kelompok, termasuk perubahannya.
+**Kelompok dengan ERD starter:** buka `docs/erd.drawio.png` hasil salinan starter (tidak perlu menggambar dari awal), lalu terapkan perubahan dari L.1. ERD starter boleh ditambah dan disesuaikan, termasuk awalan tabel. Tulis setiap perubahan di `docs/review.md` bagian "Perubahan dari starter": apa yang diubah dan alasannya. Di L.4, isi kolom di kerangka `docs/data-dictionary.md`; selama baris kolom suatu tabel masih kosong, `cek-erd.mjs` menulis catatan "Kamus belum punya bagian" untuk tabel itu. Tahap berikutnya (DDL di Oracle, sesi 22-23) dibangun dari ERD kelompok, termasuk perubahannya.
 
 ## L.3 Peer review
 
@@ -53,7 +53,7 @@ Instruktur menentukan pasangan melingkar: kelompok 1 mereview kelompok 2, kelomp
 
 ## L.4 Kamus data dan tanggapan
 
-1. Isi `docs/kamus-data.md`: satu bagian per tabel di ERD, dibagi antar anggota. Judul bagian tetap ``## Tabel: `NAMA_TABEL` `` dan nama kolom tabel markdown tidak diubah.
+1. Isi `docs/data-dictionary.md`: satu bagian per tabel di ERD, dibagi antar anggota. Judul bagian tetap ``## Tabel: `NAMA_TABEL` `` dan nama kolom tabel markdown tidak diubah.
 2. Di bawah tiap temuan di `docs/review.md`, tulis `Tanggapan:` (diterapkan atau ditolak, dengan alasan).
 3. Perbarui ERD dan kamus sesuai tanggapan.
 
@@ -62,10 +62,10 @@ Instruktur menentukan pasangan melingkar: kelompok 1 mereview kelompok 2, kelomp
 Dari terminal di folder repo kelompok, jalankan `cek-erd.mjs` dari lab sesi 21. Ganti `<folder-cek>` = folder yang berisi `cek-erd.mjs`: folder `lab` di repo `dev-sesi-21`, atau folder `challenge` di ZIP lab sesi 21:
 
 ```bash
-node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/kamus-data.md
+node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/data-dictionary.md
 ```
 
-Kamus belum ada: jalankan tanpa argumen terakhir (`docs/kamus-data.md`). Cek boleh dijalankan dari laptop anggota mana pun yang sudah `git pull`. Perbaiki sesuai baris **Catatan**, ulangi sampai skor minimal 48 dari 80.
+Kamus belum ada: jalankan tanpa argumen terakhir (`docs/data-dictionary.md`). Cek boleh dijalankan dari laptop anggota mana pun yang sudah `git pull`. Perbaiki sesuai baris **Catatan**, ulangi sampai skor minimal 48 dari 80.
 
 Setelah itu driver push ketiga file, anggota lain `git pull`:
 
@@ -77,7 +77,7 @@ git push
 
 Isi juga README repo bagian **Masalah dan pengguna** dan **Fitur MVP** (2-3 kalimat masalah, jenis ide dan produk BNI yang dikaitkan, tabel pengguna dan kebutuhannya, 4-6 fitur dari backlog CP1). Bagian ini boleh selesai malam hari 1.
 
-**Target sebelum sesi 22 (13.00):** `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` sudah di repo kelompok dan `cek-erd.mjs` minimal 48 dari 80. ERD dan kamus ini langsung dipakai untuk `CREATE TABLE` di sesi 22.
+**Target sebelum sesi 22 (13.00):** `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` sudah di repo kelompok dan `cek-erd.mjs` minimal 48 dari 80. ERD dan kamus ini langsung dipakai untuk `CREATE TABLE` di sesi 22.
 
 ## Rubrik Lab (100 poin, panduan Tahap 1)
 

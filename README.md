@@ -58,7 +58,7 @@ flowchart LR
 
 | Waktu | Sesi | Di Demo (individu) | Di Lab (kelompok, repo kelompok) | Hasil Lab |
 | --- | --- | --- | --- | --- |
-| Hari 1, 08.00-12.00 | 21 | Setup Oracle, baca ERD, gambar ERD, kamus data Tabungan UMKM | Kick-off, Tahap 1: repo, ERD, peer review, kamus data | `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` |
+| Hari 1, 08.00-12.00 | 21 | Setup Oracle, baca ERD, gambar ERD, kamus data Tabungan UMKM | Kick-off, Tahap 1: repo, ERD, peer review, kamus data | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
 | Hari 1, 13.00-17.00 | 22 | DDL, DML, test invalid input, query dasar | Tahap 2: DDL, data contoh, test invalid input, `00-run-all.sql` | `db/00` sampai `db/03` |
 | Malam hari 1 | mandiri | | Rapikan sesuai review, bangun ulang dua kali, isi README | `README.md` |
 | Hari 2, 08.00-12.00 | 23 | Laporan dan validasi, transaksi, explain plan dan index, koneksi Java/Node | Tahap 3: test data, view laporan, validasi, transaksi, index | `db/04` sampai `db/07` |
@@ -75,7 +75,7 @@ alp-<nama-kelompok>-db/
 ├── docs/
 │   ├── kartu-tema.md         # titik awal entity per tema (bukan jawaban jadi)
 │   ├── erd.drawio.png        # Lab sesi 21
-│   ├── kamus-data.md         # Lab sesi 21
+│   ├── data-dictionary.md         # Lab sesi 21
 │   └── review.md             # Lab sesi 21: temuan dari kelompok lain + tanggapan
 └── db/
     ├── 00-run-all.sql        # menjalankan semua tahap; aman diulang
