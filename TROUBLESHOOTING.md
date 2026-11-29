@@ -9,11 +9,13 @@
 | Container berstatus `Exited (255)` di `docker ps -a` setelah laptop/host dimatikan lalu dihidupkan | Container ikut berhenti bersama host | `docker start oracle-alp`, tunggu `(healthy)` (±15-40 detik pada start ulang) |
 | Tombol Run belum aktif, atau `Error: No session associated with the current worksheet` | Folder belum di-Trust, atau file `.sql` belum dipasangi koneksi | Pilih **Trust Folder & Continue**; klik **Attach Connection** dan pilih `ALP_DEV @ FREEPDB1` di tiap file |
 | `Unrecognized token in source text` di PowerShell saat menjalankan `docker exec ... @/tmp/01-alp-dev.sql` | Argumen berawalan `@` tanpa tanda kutip dibaca sebagai splatting | Beri tanda kutip: `"@/tmp/01-alp-dev.sql"` |
+| Di Git Bash (Windows), `docker cp` atau `docker exec ... sqlplus / as sysdba` gagal dan error menyebut path seperti `C:/Program Files/Git/...` | Git Bash mengubah argumen berawalan `/` menjadi path Windows | Jalankan perintah di PowerShell (terminal default VS Code di Windows), atau awali perintah dengan `MSYS_NO_PATHCONV=1` |
 | `ORA-01017: invalid credential or not authorized; logon denied` | Username atau password salah | Ulangi 1.4 untuk mengganti password `ALP_DEV`, lalu ubah password di koneksi |
 | `ORA-12514: Cannot connect to database. Service FREEPDB is not registered with the listener` | Service name salah ketik | Service name harus `FREEPDB1` |
 | Koneksi ditolak di port 1521 tepat setelah `run` | Database belum siap | Tunggu status `(healthy)` di `docker ps` |
 | `docker: command not found` / `docker` tidak dikenali | Docker Desktop belum terpasang, atau terminal dibuka sebelum instalasi | Tutup dan buka lagi terminal; cek instalasi Docker Desktop |
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker Desktop belum dijalankan | Buka Docker Desktop, tunggu status running, ulangi perintah |
+| `permission denied while trying to connect to the Docker daemon socket` (Linux) | Docker Engine di Linux, user belum masuk group `docker` | Jalankan `sudo usermod -aG docker $USER`, logout lalu login lagi, ulangi perintah; atau pakai Docker Desktop for Linux |
 | `There are multiple default editors available for the resource.` saat membuka `.drawio.png` | VS Code punya dua editor untuk PNG (gambar biasa dan Draw.io) | Klik **Keep Draw.io (Binary)** |
 | File `.drawio.png` terbuka sebagai gambar diam, bukan editor | Terbuka dengan image preview | Command Palette → **View: Reopen Editor With...** → **Draw.io (Binary)** |
 | Grup **Entity Relation** tidak muncul setelah **Apply** | Centang belum tersimpan | Klik **+ More Shapes** lagi, pastikan **Entity Relation** tercentang, klik **Apply** |
