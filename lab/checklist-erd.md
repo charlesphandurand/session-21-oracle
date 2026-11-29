@@ -12,9 +12,9 @@
 - [ ] Nilai yang dibatasi (segmen, produk, status, jenis, kategori) dicatat di samping atribut.
 - [ ] Tidak ada data yang diulang di dua tabel (mis. nama nasabah tidak disimpan lagi di tabel transaksi).
 
-## Lab L.3 · Peer review ERD kelompok lain
+## Lab L.3 · Peer review ERD group lain
 
-- [ ] Setiap entity bisa dikaitkan ke satu fitur MVP di backlog kelompok.
+- [ ] Setiap entity bisa dikaitkan ke satu fitur MVP di backlog group.
 - [ ] Ada tabel user + role (`username` unik, `role` bernilai terbatas).
 - [ ] Setiap entity punya PK; FK di sisi "banyak".
 - [ ] Relasi N:M (kalau ada) dipecah dengan tabel penghubung.

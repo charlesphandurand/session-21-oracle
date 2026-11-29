@@ -1,8 +1,8 @@
-# Demo 4 · Kamus Data
+# Demo 4 · Data Dictionary
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-Kerjakan 4.1-4.3: lengkapi kamus data. `BRANCHES` dan `CUSTOMERS` sudah terisi sebagai contoh.
+Kerjakan 4.1-4.3: lengkapi data dictionary. `BRANCHES` dan `CUSTOMERS` sudah terisi sebagai contoh.
 
 ## 4.1 Samakan nama dan baca contoh
 
@@ -12,9 +12,9 @@ Buka `latihan-data-dictionary.md`. Bagian `BRANCHES` dan `CUSTOMERS` sudah lengk
 
 Ganti setiap `TODO` di kolom **Tipe Oracle**, **Wajib diisi?**, dan **Constraint** (15 baris). Kolom tanpa constraint: hapus `TODO`, biarkan kosong.
 
-## 4.3 Cek kamus terhadap ERD
+## 4.3 Cek data dictionary terhadap ERD
 
-Jalankan cek dengan dua file, ERD dan kamus:
+Jalankan cek dengan dua file, ERD dan data dictionary:
 
 ```bash
 node ../lab/cek-erd.mjs ../demo-3/erd-tabungan-umkm.drawio.png latihan-data-dictionary.md
@@ -25,4 +25,4 @@ Yang harus terlihat: baris 7 dan 8 bertambah sampai `27 dari 27 kolom` dan `Subt
 ## Tantangan tambahan Demo 4 (opsional)
 
 1. Pilih `CUSTOMERS` dan `TRANSACTIONS`. Untuk tiap tabel tulis satu baris data yang valid dan dua baris yang harus ditolak database. Untuk setiap baris yang ditolak, sebut constraint yang menolaknya: `PK`/`UQ` (data ganda), `FK` (parent tidak ada), atau `CK` (nilai di luar aturan).
-2. Isi kolom **Nilai bawaan** di `ACCOUNTS` dan `TRANSACTIONS` untuk kolom yang pantas punya `DEFAULT`, dan tulis alasannya satu kalimat per kolom.
+2. Isi kolom **Default** di `ACCOUNTS` dan `TRANSACTIONS` untuk kolom yang pantas punya `DEFAULT`, dan tulis alasannya satu kalimat per kolom.

@@ -1,23 +1,23 @@
 #!/usr/bin/env node
-// Cek otomatis ERD dan kamus data (Sesi 21). Membaca XML Draw.io di file .drawio.png atau .drawio.
+// Cek otomatis ERD dan data dictionary (Sesi 21). Membaca XML Draw.io di file .drawio.png atau .drawio.
 //
-// Dijalankan di laptop dengan Node.js (versi yang sama dengan persiapan kelas), dari folder repo kelompok:
+// Dijalankan di laptop dengan Node.js (versi yang sama dengan persiapan kelas), dari folder repo group:
 //
 //     node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/data-dictionary.md
 //
-// Argumen kedua (kamus data) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
+// Argumen kedua (data dictionary) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
 // Script hanya membaca dua file itu: file tim dan database tidak diubah. Tanpa paket npm, hanya modul bawaan Node.
 // Skor otomatis maksimal 80. Sisa 20 poin dinilai manual (lihat rubrik di README).
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { inflateRawSync, inflateSync } from 'node:zlib';
 
-const USAGE = `Cek otomatis ERD dan kamus data (Sesi 21).
+const USAGE = `Cek otomatis ERD dan data dictionary (Sesi 21).
 
-Pemakaian (dari folder repo kelompok):
+Pemakaian (dari folder repo group):
     node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/data-dictionary.md
 
-Argumen kedua (kamus data) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
+Argumen kedua (data dictionary) boleh dikosongkan: kriteria 7 dan 8 bernilai 0.
 Skor otomatis maksimal 80. Sisa 20 poin dinilai manual (lihat rubrik di README).`;
 
 const MIN_TABEL = 4;
@@ -382,7 +382,7 @@ function relations(c, tables) {
   return [valid, lines, notes];
 }
 
-// ---------- kamus data ----------
+// ---------- data dictionary ----------
 
 function readKamus(path) {
   // {TABEL: {kolom: {tipe, wajib, constraint, contoh}}} dari bagian '## Tabel: `NAMA`'
@@ -478,36 +478,36 @@ function nilai(erdPath, kamusPath = null) {
     else notes.push(`${tname}.${col.name}: nama kolom memakai snake_case huruf kecil.`);
   }
 
-  let kamus = new Map();
+  let dict = new Map();
   let kamusNote = null;
-  if (kamusPath) kamus = readKamus(kamusPath);
-  else kamusNote = 'Kamus data belum diberikan: kriteria 7 dan 8 bernilai 0.';
+  if (kamusPath) dict = readKamus(kamusPath);
+  else kamusNote = 'Data dictionary belum diberikan: kriteria 7 dan 8 bernilai 0.';
   let match = 0;
   let full = 0;
   let extra = 0;
   const erdNames = new Set(tlist.map((t) => t.name.toUpperCase()));
   const refRe = new RegExp(`FK[${PY_WS}]*(?:->|→|-&GT;)[${PY_WS}]*([A-Z_]${WORD}*)`, 'u');
   for (const t of tlist) {
-    const sect = kamus.get(t.name.toUpperCase()) ?? new Map();
+    const sect = dict.get(t.name.toUpperCase()) ?? new Map();
     const names = new Set(t.cols.map((col) => col.name.toLowerCase()));
     const missing = minus(sect.keys(), names);
     extra += missing.length;
-    for (const x of pySorted(missing)) notes.push(`Kamus ${t.name}.${x} tidak ada di ERD.`);
+    for (const x of pySorted(missing)) notes.push(`Data dictionary ${t.name}.${x} tidak ada di ERD.`);
     if (kamusPath && !sect.size) {
-      notes.push(`Kamus belum punya bagian '## Tabel: \`${t.name}\`'.`);
+      notes.push(`Data dictionary belum punya bagian '## Tabel: \`${t.name}\`'.`);
       continue;
     }
     for (const col of t.cols) {
       const k = sect.get(col.name.toLowerCase());
       if (k === undefined) {
-        if (kamusPath) notes.push(`${t.name}.${col.name} belum ada di kamus.`);
+        if (kamusPath) notes.push(`${t.name}.${col.name} belum ada di data dictionary.`);
         continue;
       }
       const ktype = k.tipe.replace(new RegExp(`[${PY_WS}]+`, 'g'), '').toUpperCase();
       if (col.type && ktype === col.type) {
         match += 1;
       } else {
-        notes.push(`${t.name}.${col.name}: tipe di ERD '${col.type || '-'}', di kamus '${k.tipe || '-'}'.`);
+        notes.push(`${t.name}.${col.name}: tipe di ERD '${col.type || '-'}', di data dictionary '${k.tipe || '-'}'.`);
       }
       const problem = [];
       if (!['YA', 'TIDAK'].includes(k.wajib.toUpperCase())) problem.push('Wajib diisi (YA/TIDAK)');
@@ -521,11 +521,11 @@ function nilai(erdPath, kamusPath = null) {
         const ref = cons.match(refRe);
         if (!ref || !erdNames.has(ref[1])) problem.push("Constraint 'FK -> TABEL'");
       }
-      if (problem.length) notes.push(`Kamus ${t.name}.${col.name} belum lengkap: ${problem.join(', ')}.`);
+      if (problem.length) notes.push(`Data dictionary ${t.name}.${col.name} belum lengkap: ${problem.join(', ')}.`);
       else full += 1;
     }
   }
-  for (const x of pySorted(minus(kamus.keys(), erdNames))) notes.push(`Kamus punya tabel ${x} yang tidak ada di ERD.`);
+  for (const x of pySorted(minus(dict.keys(), erdNames))) notes.push(`Data dictionary punya tabel ${x} yang tidak ada di ERD.`);
   if (kamusNote) notes.push(kamusNote);
 
   const result = [
@@ -535,8 +535,8 @@ function nilai(erdPath, kamusPath = null) {
     ['4. FK di sisi banyak', `${fkOk} dari ${lines} garis`, n > 1 ? poin(10, fkOk, Math.max(lines, target)) : 0, 10],
     ['5. Tipe data Oracle', `${typed} dari ${ncol} kolom`, poin(10, typed, ncol, faktor), 10],
     ['6. Penamaan tabel dan kolom', `${named} dari ${totalNames} nama`, poin(5, named, totalNames, faktor), 5],
-    ['7. Kamus sama dengan ERD', `${match} dari ${ncol + extra} kolom`, poin(15, match, ncol + extra, faktor), 15],
-    ['8. Kamus lengkap', `${full} dari ${ncol} kolom`, poin(5, full, ncol, faktor), 5],
+    ['7. Data dictionary sesuai ERD', `${match} dari ${ncol + extra} kolom`, poin(15, match, ncol + extra, faktor), 15],
+    ['8. Data dictionary lengkap', `${full} dari ${ncol} kolom`, poin(5, full, ncol, faktor), 5],
   ];
   return [result, [...new Set(notes)], tlist.map((t) => t.name)];
 }

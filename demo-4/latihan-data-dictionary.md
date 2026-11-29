@@ -1,4 +1,4 @@
-# Latihan Kamus Data · Tabungan UMKM
+# Latihan Data Dictionary · Tabungan UMKM
 
 Demo 4. `BRANCHES` dan `CUSTOMERS` sudah lengkap, jadikan contoh. Di `ACCOUNTS` dan `TRANSACTIONS`, ganti setiap `TODO` di kolom **Tipe Oracle**, **Wajib diisi?**, dan **Constraint** berdasarkan ERD hasil Demo 3 dan `../demo-2/tabungan-umkm.md`.
 
@@ -8,7 +8,7 @@ Demo 4. `BRANCHES` dan `CUSTOMERS` sudah lengkap, jadikan contoh. Di `ACCOUNTS` 
 
 ## Tabel: `BRANCHES`
 
-| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Nilai bawaan | Contoh nilai |
+| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Default | Contoh nilai |
 | --- | --- | --- | --- | --- | --- |
 | `branch_id` | `NUMBER` | YA | PK |  | 1 |
 | `branch_code` | `VARCHAR2(20)` | YA | UQ |  | KCP-SIM-01 |
@@ -17,7 +17,7 @@ Demo 4. `BRANCHES` dan `CUSTOMERS` sudah lengkap, jadikan contoh. Di `ACCOUNTS` 
 
 ## Tabel: `CUSTOMERS`
 
-| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Nilai bawaan | Contoh nilai |
+| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Default | Contoh nilai |
 | --- | --- | --- | --- | --- | --- |
 | `customer_id` | `NUMBER` | YA | PK |  | 1 |
 | `cif_no` | `VARCHAR2(20)` | YA | UQ |  | CIF-SIM-0001 |
@@ -30,7 +30,7 @@ Demo 4. `BRANCHES` dan `CUSTOMERS` sudah lengkap, jadikan contoh. Di `ACCOUNTS` 
 
 ## Tabel: `ACCOUNTS`
 
-| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Nilai bawaan | Contoh nilai |
+| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Default | Contoh nilai |
 | --- | --- | --- | --- | --- | --- |
 | `account_id` | TODO | TODO | TODO |  | 1 |
 | `account_no` | TODO | TODO | TODO |  | SIM-1000001 |
@@ -42,7 +42,7 @@ Demo 4. `BRANCHES` dan `CUSTOMERS` sudah lengkap, jadikan contoh. Di `ACCOUNTS` 
 
 ## Tabel: `TRANSACTIONS`
 
-| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Nilai bawaan | Contoh nilai |
+| Kolom | Tipe Oracle | Wajib diisi? | Constraint | Default | Contoh nilai |
 | --- | --- | --- | --- | --- | --- |
 | `txn_id` | TODO | TODO | TODO |  | 1 |
 | `account_id` | TODO | TODO | TODO |  | 1 |
