@@ -1,6 +1,6 @@
 # Data Dictionary · ERD Group
 
-Lab L.4 · isi satu tabel per bagian, salin bagian "Tabel" untuk setiap entity di ERD group. Data dictionary ini dipakai langsung di sesi 22 untuk menulis `CREATE TABLE`, jadi lengkapi sampai tidak ada sel kosong.
+Lab L.3 · isi satu tabel per bagian, salin bagian "Tabel" untuk setiap entity di ERD group. Data dictionary ini dipakai langsung di sesi 22 untuk menulis `CREATE TABLE`, jadi lengkapi sampai tidak ada sel kosong.
 
 Group: `<nama-group>` · Tanggal: `<tanggal>`
 

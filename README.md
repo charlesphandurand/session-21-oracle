@@ -1,6 +1,6 @@
 # 21 - Database Fundamentals & Oracle Setup
 
-Lab ini menyiapkan Oracle Database di laptop dan merancang data sebelum tabel dibuat. Hasil akhirnya: Oracle jalan di container, user `ALP_DEV` bisa dipakai dari SQL client, ERD dan data dictionary kasus contoh Tabungan UMKM, serta Tahap 1 project group **ALP Database Sprint**: ERD group yang sudah di-review, data dictionarynya, dan repo group yang berisi semuanya.
+Lab ini menyiapkan Oracle Database di laptop dan merancang data sebelum tabel dibuat. Hasil akhirnya: Oracle jalan di container, user `ALP_DEV` bisa dipakai dari SQL client, ERD dan data dictionary kasus contoh Tabungan UMKM, serta Tahap 1 project group **ALP Database Sprint**: ERD group yang sudah disesuaikan dari starter, data dictionarynya, dan repo group yang berisi semuanya.
 
 ## Environment & Tools
 
@@ -8,11 +8,12 @@ Siapkan sebelum mulai (download image butuh waktu). Versi dikunci: jangan update
 
 | Tool | Versi | Catatan |
 | --- | --- | --- |
-| Docker Desktop (atau Rancher Desktop dengan CLI `docker`, kalau Docker Desktop tidak berlisensi di kantor) | Docker Desktop dengan Docker Engine 29.x | Windows: WSL2 aktif (butuh admin sekali). Semua perintah lab memakai `docker` |
+| Docker Desktop (atau Rancher Desktop dengan CLI `docker` yang sama) | Docker Desktop dengan Docker Engine 29.x | Windows: WSL2 aktif (butuh admin sekali). Semua perintah lab memakai `docker` |
 | Image Oracle | `container-registry.oracle.com/database/free:23.26.4.0-lite` | ±1,3 GB download, ±4,5 GB setelah jalan, RAM ±2-2,7 GB |
 | VS Code + ekstensi **Oracle SQL Developer for VS Code** | 26.3.x | SQL client |
 | VS Code + ekstensi **Draw.io Integration** (Henning Dieterichs) | 1.19.0 | Menggambar ERD di dalam VS Code |
 | Git + akun GitHub | Git 2.x | Clone dan push repo group (Lab). Akun GitHub pribadi aktif |
+| Node.js | 26 LTS (`node --version` menampilkan `v26.`) | Cek ERD (`lab/cek-erd.mjs`) |
 
 Versi dicek 22 Nov 2026 (Marketplace VS Code). Laptop minimal RAM 8 GB, disk kosong 10 GB, port `1521` tidak dipakai aplikasi lain.
 
@@ -58,16 +59,16 @@ flowchart LR
 
 | Waktu | Sesi | Di Demo (individu) | Di Lab (group, repo group) | Hasil Lab |
 | --- | --- | --- | --- | --- |
-| Hari 1, 08.00-12.00 | 21 | Setup Oracle, baca ERD, gambar ERD, data dictionary Tabungan UMKM | Kick-off, Tahap 1: repo, ERD, peer review, data dictionary | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
+| Hari 1, 08.00-12.00 | 21 | Setup Oracle, baca ERD, gambar ERD, data dictionary Tabungan UMKM | Kick-off, Tahap 1: repo, ERD starter, data dictionary | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/starter-changes.md` |
 | Hari 1, 13.00-17.00 | 22 | DDL, DML, test invalid input, query dasar | Tahap 2: DDL, data contoh, test invalid input, `00-run-all.sql` | `db/00` sampai `db/03` |
-| Malam hari 1 | mandiri | | Rapikan sesuai review, bangun ulang dua kali, isi README | `README.md` |
+| Malam hari 1 | mandiri | | Rapikan ERD dan data dictionary, bangun ulang dua kali, isi README | `README.md` |
 | Hari 2, 08.00-12.00 | 23 | Laporan dan validasi, transaksi, explain plan dan index, koneksi Java/Node | Tahap 3: test data, view laporan, validasi, transaksi, index | `db/04` sampai `db/07` |
 | Hari 2, 13.00-17.00 | 24 | Claude Code | Persiapan, lalu **presentasi group 16.00-17.00** | README lengkap, bukti cek |
-| Hari 2, 23.59 | mandiri | | Push final, link repo dikumpulkan | Paket serah terima ke backend |
+| Hari 2, 23.59 | mandiri | | Push final, link repo dikumpulkan | Paket handover ke backend |
 
 ### Repo group
 
-Repo dibuat dari template `odp-it/alp-db-template` lewat tombol **Use this template**. Isinya sudah berupa kerangka:
+Repo dibuat dari template `odp-it/alp-db-template` lewat tombol **Use this template**. Isinya sudah berupa struktur awal:
 
 ```text
 alp-<nama-group>-db/
@@ -75,8 +76,8 @@ alp-<nama-group>-db/
 ├── docs/
 │   ├── product-brief.md      # Lab sesi 21: ditimpa starter ide (ringkasan ide, pengguna, fitur MVP)
 │   ├── erd.drawio.png        # Lab sesi 21: ditimpa ERD starter ide, lalu disesuaikan
-│   ├── data-dictionary.md    # Lab sesi 21: ditimpa kerangka starter, kolom diisi group
-│   └── review.md             # Lab sesi 21: temuan dari group lain + tanggapan
+│   ├── data-dictionary.md    # Lab sesi 21: ditimpa template starter, kolom diisi group
+│   └── starter-changes.md    # Lab sesi 21: perubahan dari starter + alasan
 └── db/
     ├── 00-run-all.sql        # menjalankan semua tahap; aman diulang
     ├── 01-ddl.sql            # Lab sesi 22
@@ -99,7 +100,7 @@ Satu anggota (driver) membuat repo dan mengundang anggota lain. Semua anggota cl
 
 ### Penilaian
 
-Nilai project diberikan **saat presentasi di sesi 24**, berdasarkan hasil yang ditunjukkan di kelas. Repo pukul 23.59 hari 2 hanya untuk serah terima ke backend. Presentasi 5 menit per group plus 3 menit tanya jawab, tanpa slide: README repo menjadi alur bicara dan demo langsung di VS Code. Pergantian group dilakukan saat tanya jawab: group berikutnya menyiapkan laptop selagi group sebelumnya menjawab.
+Nilai project diberikan **saat presentasi di sesi 24**, berdasarkan hasil yang ditunjukkan di kelas. Repo pukul 23.59 hari 2 hanya untuk handover ke backend. Presentasi 5 menit per group plus 3 menit tanya jawab, tanpa slide: README repo menjadi alur bicara dan demo langsung di VS Code. Pergantian group dilakukan saat tanya jawab: group berikutnya menyiapkan laptop selagi group sebelumnya menjawab.
 
 | Komponen | Poin | Yang ditunjukkan |
 | --- | --- | --- |
@@ -110,9 +111,9 @@ Nilai project diberikan **saat presentasi di sesi 24**, berdasarkan hasil yang d
 
 Rubrik Lab 100 poin di bagian Lab adalah panduan dan cek mandiri Tahap 1. Skor otomatis dijalankan group sebelum presentasi dan ditempel di README bagian "Bukti cek".
 
-## Dari Demo ke Tema Group
+## Memetakan Demo ke Tema Group
 
-Konsep di Demo (Tabungan UMKM) sama dengan yang dibutuhkan ERD group. Pakai tabel ini untuk memetakan ERD group sebelum menggambar.
+Konsep di Demo (Tabungan UMKM) sama dengan yang dibutuhkan ERD group. Pakai tabel ini untuk memetakan ERD group sebelum menyesuaikan ERD starter.
 
 | Konsep di Demo (Tabungan UMKM) | Perbankan | E-commerce | Logistik |
 | --- | --- | --- | --- |
@@ -144,7 +145,7 @@ Tulis di README repo bagian **Masalah dan pengguna**: jenis ide, produk BNI yang
 | [`demo-2/`](demo-2/) | Demo 2 · Baca Kasus Contoh: Entity, Key, Relasi |
 | [`demo-3/`](demo-3/) | Demo 3 · Gambar ERD di Draw.io |
 | [`demo-4/`](demo-4/) | Demo 4 · Data Dictionary |
-| [`lab/`](lab/) | Lab · Tahap 1 Project Group: Repo, ERD, Peer Review, Data Dictionary |
+| [`lab/`](lab/) | Lab · Tahap 1 Project Group: Repo, ERD Starter, Data Dictionary |
 
 Setiap folder punya `README.md` berisi langkahnya. Kerjakan berurutan: `demo-1` sampai `demo-4`, lalu `lab`.
 

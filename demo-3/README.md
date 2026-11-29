@@ -51,7 +51,7 @@ Tabel terbaca: BRANCHES, CUSTOMERS, ACCOUNTS, TRANSACTIONS
 Subtotal otomatis                                     60 / 80
 ```
 
-Nilai maksimum di tahap ini 60: kriteria 7 dan 8 (data dictionary) baru dihitung di Demo 4. Baris **Catatan** di bawah tabel menyebut yang perlu diperbaiki. Script hanya membaca salinan file di `/tmp` container: file di laptop dan data di database tidak berubah.
+Nilai maksimum di tahap ini 60: kriteria 7 dan 8 (data dictionary) baru dihitung di Demo 4. Baris **Catatan** di bawah tabel menyebut yang perlu diperbaiki. Script hanya membaca file; file di laptop dan data di database tidak berubah.
 
 ## Tantangan tambahan Demo 3 (opsional)
 

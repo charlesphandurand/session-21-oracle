@@ -12,7 +12,7 @@
 - [ ] Nilai yang dibatasi (segmen, produk, status, jenis, kategori) dicatat di samping atribut.
 - [ ] Tidak ada data yang diulang di dua tabel (mis. nama nasabah tidak disimpan lagi di tabel transaksi).
 
-## Lab L.3 · Peer review ERD group lain
+## Lab · Cek sendiri ERD group
 
 - [ ] Setiap entity bisa dikaitkan ke satu fitur MVP di backlog group.
 - [ ] Ada tabel user + role (`username` unik, `role` bernilai terbatas).
@@ -21,4 +21,4 @@
 - [ ] Tipe data uang dan tanggal masuk akal.
 - [ ] Tidak ada kolom yang menyimpan banyak nilai sekaligus (mis. "daftar_produk" berisi teks dipisah koma).
 
-Tulis maksimal 3 temuan, masing-masing satu kalimat: apa yang perlu diubah dan kenapa.
+Perbaiki yang belum terpenuhi sebelum menjalankan `cek-erd.mjs`, dan catat perubahan dari starter di `docs/starter-changes.md`.
