@@ -14,7 +14,7 @@ Satu repo per kelompok. Nama kelompok ditulis huruf kecil tanpa spasi (mis. `gar
 | L.2 ERD kelompok | Gambar `docs/erd.drawio.png` dengan langkah 3.1-3.2 | 10 |
 | L.3 Peer review | Review ERD kelompok lain, tulis temuan; pemilik menyalin ke `docs/review.md` | 6 |
 | L.4 Kamus data | Isi `docs/kamus-data.md`, tulis `Tanggapan:` di `docs/review.md`, perbarui ERD dan kamus | 5 |
-| L.5 Cek dan README | Jalankan `cek-erd.py`, push, mulai isi README | 3 |
+| L.5 Cek dan README | Jalankan `cek-erd.mjs`, push, mulai isi README | 3 |
 
 ## L.0 Buat repo kelompok dari template
 
@@ -33,11 +33,15 @@ Yang harus terlihat: folder `docs/` berisi `kartu-tema.md`, `kamus-data.md`, `re
 
 Buka `docs/kartu-tema.md` untuk titik awal entity tema kelompok (contoh, bukan jawaban). Dari backlog MVP CP1, tulis 4-6 entity beserta fitur MVP yang memakainya. Setiap entity harus terkait minimal satu fitur. Relasi N:M (mis. satu pesanan berisi banyak produk) disiapkan tabel penghubungnya.
 
+**Kelompok dengan ERD starter.** Setelah kelompok memilih satu dari tujuh rekomendasi ide, instruktur memberikan PDF ide itu langsung ke kelompok: slide ide dan ERD starter. ERD starter adalah titik awal, boleh ditambah dan disesuaikan. Untuk L.1, cocokkan tabel di PDF dengan backlog MVP kelompok, lalu tulis tabel atau kolom yang perlu ditambah, diubah, atau dihapus.
+
 **Tabel user + role wajib masuk daftar** (`<awalan>_APP_USERS`): `username` unik, `password_hash`, `role` dengan nilai dibatasi, dan FK ke entity pemilik akun yang boleh kosong. Bentuknya ada di `docs/kartu-tema.md` dan di Tantangan tambahan Demo 3.
 
 ## L.2 Gambar ERD kelompok
 
 Buka `docs/erd.drawio.png` dari template. Isinya starter: tabel `AWALAN_APP_USERS` dan kotak catatan langkah. Ganti `AWALAN_` dengan awalan kelompok, lengkapi tabel user, lalu tambahkan entity tema dengan langkah 3.1-3.2 di Demo 3. Hapus kotak catatan setelah selesai. Driver menggambar, anggota lain membaca teks kebutuhan dan membantu menentukan kolom. Pakai nama kolom `snake_case` dan tipe Oracle. ERD dilanjutkan setelah kelas bila belum selesai.
+
+**Kelompok dengan ERD starter:** gambar ulang ERD dari PDF di `docs/erd.drawio.png`, karena `cek-erd.mjs` membaca diagram Draw.io di dalam PNG, sedangkan gambar dari PDF tidak bisa dibaca. Awalan tabel boleh mengikuti PDF. Terapkan perubahan dari L.1, lalu tulis setiap perubahan di `docs/review.md` bagian "Perubahan dari starter": apa yang diubah dan alasannya. Tahap berikutnya (DDL di Oracle, sesi 22-23) dibangun dari ERD kelompok, termasuk perubahannya.
 
 ## L.3 Peer review
 
@@ -55,16 +59,13 @@ Instruktur menentukan pasangan melingkar: kelompok 1 mereview kelompok 2, kelomp
 
 ## L.5 Cek otomatis, push, dan README
 
-Dari terminal di folder repo kelompok, jalankan `cek-erd.py` dari lab sesi 21. Ganti `<folder-cek>` = folder yang berisi `cek-erd.py`: folder `lab` di repo `dev-sesi-21`, atau folder `challenge` di ZIP lab sesi 21:
+Dari terminal di folder repo kelompok, jalankan `cek-erd.mjs` dari lab sesi 21. Ganti `<folder-cek>` = folder yang berisi `cek-erd.mjs`: folder `lab` di repo `dev-sesi-21`, atau folder `challenge` di ZIP lab sesi 21:
 
 ```bash
-docker cp <folder-cek>/cek-erd.py oracle-alp:/tmp/cek-erd.py
-docker cp docs/erd.drawio.png oracle-alp:/tmp/erd-cek.drawio.png
-docker cp docs/kamus-data.md oracle-alp:/tmp/kamus-cek.md
-docker exec oracle-alp python3 /tmp/cek-erd.py /tmp/erd-cek.drawio.png /tmp/kamus-cek.md
+node <folder-cek>/cek-erd.mjs docs/erd.drawio.png docs/kamus-data.md
 ```
 
-Kamus belum ada: lewati baris `docker cp` ketiga dan jalankan `docker exec` tanpa argumen terakhir. Cek boleh dijalankan dari laptop anggota mana pun yang punya container `oracle-alp`. Perbaiki sesuai baris **Catatan**, ulangi sampai skor minimal 48 dari 80.
+Kamus belum ada: jalankan tanpa argumen terakhir (`docs/kamus-data.md`). Cek boleh dijalankan dari laptop anggota mana pun yang sudah `git pull`. Perbaiki sesuai baris **Catatan**, ulangi sampai skor minimal 48 dari 80.
 
 Setelah itu driver push ketiga file, anggota lain `git pull`:
 
@@ -76,7 +77,7 @@ git push
 
 Isi juga README repo bagian **Masalah dan pengguna** dan **Fitur MVP** (2-3 kalimat masalah, jenis ide dan produk BNI yang dikaitkan, tabel pengguna dan kebutuhannya, 4-6 fitur dari backlog CP1). Bagian ini boleh selesai malam hari 1.
 
-**Target sebelum sesi 22 (13.00):** `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` sudah di repo kelompok dan `cek-erd.py` minimal 48 dari 80. ERD dan kamus ini langsung dipakai untuk `CREATE TABLE` di sesi 22.
+**Target sebelum sesi 22 (13.00):** `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` sudah di repo kelompok dan `cek-erd.mjs` minimal 48 dari 80. ERD dan kamus ini langsung dipakai untuk `CREATE TABLE` di sesi 22.
 
 ## Rubrik Lab (100 poin, panduan Tahap 1)
 
@@ -84,20 +85,20 @@ Rubrik ini membantu kelompok menilai diri sendiri. Nilai project diberikan saat 
 
 | Kriteria | Poin | Dinilai oleh | Indikator keberhasilan |
 | --- | --- | --- | --- |
-| Jumlah tabel | 10 | `cek-erd.py` | Minimal 4 tabel dengan judul sendiri dan minimal 2 kolom |
-| Primary key | 10 | `cek-erd.py` | Setiap tabel punya baris `PK` |
-| Relasi crow's foot | 15 | `cek-erd.py` | Kedua ujung garis memakai simbol crow's foot; minimal jumlah tabel dikurangi 1 relasi (paling sedikit 3); N:M dipecah tabel penghubung |
-| FK di sisi banyak | 10 | `cek-erd.py` | Ujung sisi banyak menempel ke baris `FK`, ujung lain ke baris `PK` atau `UQ` |
-| Tipe data Oracle | 10 | `cek-erd.py` | Setiap kolom bertipe Oracle (`VARCHAR2` dengan panjang); kolom uang `NUMBER(15,2)` |
-| Penamaan | 5 | `cek-erd.py` | Tabel `HURUF_BESAR` dan tidak kembar, kolom `snake_case` |
-| Kamus sama dengan ERD | 15 | `cek-erd.py` | Setiap tabel dan kolom ERD ada di kamus dengan tipe yang sama, tanpa kolom tambahan |
-| Kamus lengkap | 5 | `cek-erd.py` | `Wajib diisi?` YA/TIDAK dan contoh nilai terisi; kolom `PK` ditandai `PK`, kolom `FK` ditulis `FK -> TABEL` |
+| Jumlah tabel | 10 | `cek-erd.mjs` | Minimal 4 tabel dengan judul sendiri dan minimal 2 kolom |
+| Primary key | 10 | `cek-erd.mjs` | Setiap tabel punya baris `PK` |
+| Relasi crow's foot | 15 | `cek-erd.mjs` | Kedua ujung garis memakai simbol crow's foot; minimal jumlah tabel dikurangi 1 relasi (paling sedikit 3); N:M dipecah tabel penghubung |
+| FK di sisi banyak | 10 | `cek-erd.mjs` | Ujung sisi banyak menempel ke baris `FK`, ujung lain ke baris `PK` atau `UQ` |
+| Tipe data Oracle | 10 | `cek-erd.mjs` | Setiap kolom bertipe Oracle (`VARCHAR2` dengan panjang); kolom uang `NUMBER(15,2)` |
+| Penamaan | 5 | `cek-erd.mjs` | Tabel `HURUF_BESAR` dan tidak kembar, kolom `snake_case` |
+| Kamus sama dengan ERD | 15 | `cek-erd.mjs` | Setiap tabel dan kolom ERD ada di kamus dengan tipe yang sama, tanpa kolom tambahan |
+| Kamus lengkap | 5 | `cek-erd.mjs` | `Wajib diisi?` YA/TIDAK dan contoh nilai terisi; kolom `PK` ditandai `PK`, kolom `FK` ditulis `FK -> TABEL` |
 | Cocok dengan fitur MVP | 10 | Instruktur atau kelompok lain | Setiap entity terkait satu fitur MVP; ada tabel user + role; tidak ada kolom berisi banyak nilai; kolom bernilai terbatas punya `CK` di kamus |
 | Peer review untuk kelompok lain | 5 | Review | Maksimal 3 temuan, satu kalimat per temuan: apa yang diubah dan kenapa |
 | Menanggapi review | 5 | Review | Setiap temuan punya `Tanggapan:` di `docs/review.md`; ERD dan kamus sudah diperbarui sesuai keputusan |
 | **Total** | **100** | | |
 
-Target minimal 60 poin. Cek sendiri dengan `cek-erd.py` dan daftar rubrik di atas, lalu push ke repo kelompok.
+Target minimal 60 poin. Cek sendiri dengan `cek-erd.mjs` dan daftar rubrik di atas, lalu push ke repo kelompok.
 
 Cek otomatis hanya menghitung bentuk: tabel, key, garis, tipe, dan kecocokan kamus. Benar tidaknya entity untuk fitur kelompok dinilai manusia.
 

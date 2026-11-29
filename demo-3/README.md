@@ -31,15 +31,13 @@ Contoh notasi untuk dua tabel yang sudah terisi di Demo 2 dan Demo 4 (`BRANCHES`
 
 ![Contoh relasi BRANCHES 1:N CUSTOMERS di Draw.io](contoh-relasi.png)
 
-## 3.3 Cek dengan checklist dan `../lab/cek-erd.py`
+## 3.3 Cek dengan checklist dan `../lab/cek-erd.mjs`
 
 1. Cocokkan ERD dengan `checklist-erd.md` bagian Demo 3.
-2. Pastikan file sudah disimpan, lalu dari folder `demo-3` jalankan cek otomatis. Script dijalankan di dalam container `oracle-alp` (Python sudah ada di image, tidak ada instalasi baru). Perintahnya sama di PowerShell, macOS, dan Linux:
+2. Pastikan file sudah disimpan, lalu dari folder `demo-3` jalankan cek otomatis. Script berjalan dengan Node.js yang sudah dipasang saat persiapan (cek dengan `node --version`), tanpa paket npm. Perintahnya sama di PowerShell, macOS, dan Linux:
 
 ```bash
-docker cp ../lab/cek-erd.py oracle-alp:/tmp/cek-erd.py
-docker cp erd-tabungan-umkm.drawio.png oracle-alp:/tmp/erd-cek.drawio.png
-docker exec oracle-alp python3 /tmp/cek-erd.py /tmp/erd-cek.drawio.png
+node ../lab/cek-erd.mjs erd-tabungan-umkm.drawio.png
 ```
 
 Yang harus terlihat:

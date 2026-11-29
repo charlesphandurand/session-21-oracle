@@ -4,7 +4,7 @@ Lab L.4 · isi satu tabel per bagian, salin bagian "Tabel" untuk setiap entity d
 
 Kelompok: `<nama-kelompok>` · Tanggal: `<tanggal>`
 
-`cek-erd.py` membaca file ini: judul bagian tetap berbentuk ``## Tabel: `NAMA_TABEL` `` (sama dengan judul tabel di ERD) dan nama kolom tabel markdown tidak diubah.
+`cek-erd.mjs` membaca file ini: judul bagian tetap berbentuk ``## Tabel: `NAMA_TABEL` `` (sama dengan judul tabel di ERD) dan nama kolom tabel markdown tidak diubah.
 
 ## Cara mengisi
 

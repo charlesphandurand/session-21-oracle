@@ -18,10 +18,11 @@
 | File `.drawio.png` terbuka sebagai gambar diam, bukan editor | Terbuka dengan image preview | Command Palette → **View: Reopen Editor With...** → **Draw.io (Binary)** |
 | Grup **Entity Relation** tidak muncul setelah **Apply** | Centang belum tersimpan | Klik **+ More Shapes** lagi, pastikan **Entity Relation** tercentang, klik **Apply** |
 | SQL client bermasalah, waktu habis | Ekstensi belum terpasang atau error | Sementara pakai SQL*Plus di dalam container: `docker exec -it oracle-alp sqlplus alp_dev@//localhost:1521/FREEPDB1` |
-| `ERD tidak bisa dinilai: File kosong (0 byte)` | File `.drawio.png` baru dibuat dan belum disimpan | Gambar lalu **Ctrl+S** / **⌘S**, ulangi `docker cp` |
+| `ERD tidak bisa dinilai: File kosong (0 byte)` | File `.drawio.png` baru dibuat dan belum disimpan | Gambar lalu **Ctrl+S** / **⌘S**, jalankan cek lagi |
 | `ERD tidak bisa dinilai: PNG ini tidak berisi data diagram` | Yang disalin screenshot atau PNG hasil export tanpa data diagram | Salin file `.drawio.png` yang diedit di VS Code |
 | `Tabel 'Table' tidak dihitung` | Judul tabel masih bawaan shape, atau baris belum diisi | Ganti judul dan isi minimal 2 baris kolom |
-| Skor atau daftar `Tabel terbaca` tidak berubah setelah file diperbaiki | File belum disimpan, atau `docker cp` gagal sehingga yang dinilai salinan lama | Simpan, jalankan ulang `docker cp` dan pastikan tidak ada pesan error sebelum `docker exec` |
+| Skor atau daftar `Tabel terbaca` tidak berubah setelah file diperbaiki | File belum disimpan, atau path di perintah menunjuk file lain | Simpan, cek path file di perintah, jalankan cek lagi |
 | `git push` ditolak (`rejected`, `fetch first`) atau `Permission denied` | Anggota lain sudah push duluan, atau akun belum diundang sebagai collaborator | `git pull` lalu `git push` ulang; cek undangan di GitHub (L.0 langkah 3) |
-| `docker cp` gagal: `no such file` pada `docs/erd.drawio.png` | Terminal tidak di folder repo kelompok, atau file belum dibuat | `cd` ke folder `alp-<nama-kelompok>-db`, cek `docs/` berisi file |
-| `Error response from daemon: container ... is not running` saat cek | Container `oracle-alp` mati | `docker start oracle-alp`, ulangi (cek bisa jalan tanpa menunggu database siap) |
+| `File tidak ditemukan: docs/erd.drawio.png` | Terminal tidak di folder repo kelompok, atau file belum dibuat | `cd` ke folder `alp-<nama-kelompok>-db`, cek `docs/` berisi file |
+| `Cannot find module ... lab/cek-erd.mjs` | `<folder-cek>` salah | Ganti `<folder-cek>` dengan path folder `lab` repo `dev-sesi-21` atau folder `challenge` ZIP lab sesi 21 |
+| `node` tidak dikenali (`not recognized` / `command not found`) | Node.js belum terpasang, atau terminal dibuka sebelum instalasi | Pasang Node.js 26 LTS (panduan persiapan), tutup lalu buka lagi terminal VS Code |

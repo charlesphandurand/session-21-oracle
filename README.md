@@ -103,7 +103,7 @@ Nilai project diberikan **saat presentasi di sesi 24**, berdasarkan hasil yang d
 
 | Komponen | Poin | Yang ditunjukkan |
 | --- | --- | --- |
-| A. ERD + kamus data | 25 | ERD, skor `lab/cek-erd.py`, entity sesuai fitur MVP, tabel user + role, satu aturan data beserta alasannya |
+| A. ERD + kamus data | 25 | ERD, skor `lab/cek-erd.mjs`, entity sesuai fitur MVP, tabel user + role, satu aturan data beserta alasannya |
 | B. Database | 35 | `00-run-all.sql` jalan live, skor `cek-lab.sql` sesi 22, satu input salah ditolak |
 | C. Laporan + kesiapan backend | 15 | View laporan tampil, peta fitur → tabel → query di README |
 | D. Penyampaian | 25 | Alur masalah → data runtut, selesai 5 menit, tanya jawab dijawab dengan data |

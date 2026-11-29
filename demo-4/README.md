@@ -14,12 +14,10 @@ Ganti setiap `TODO` di kolom **Tipe Oracle**, **Wajib diisi?**, dan **Constraint
 
 ## 4.3 Cek kamus terhadap ERD
 
-Salin ERD dan kamus, lalu jalankan cek dengan dua file:
+Jalankan cek dengan dua file, ERD dan kamus:
 
 ```bash
-docker cp ../demo-3/erd-tabungan-umkm.drawio.png oracle-alp:/tmp/erd-cek.drawio.png
-docker cp latihan-kamus-data.md oracle-alp:/tmp/kamus-cek.md
-docker exec oracle-alp python3 /tmp/cek-erd.py /tmp/erd-cek.drawio.png /tmp/kamus-cek.md
+node ../lab/cek-erd.mjs ../demo-3/erd-tabungan-umkm.drawio.png latihan-kamus-data.md
 ```
 
 Yang harus terlihat: baris 7 dan 8 bertambah sampai `27 dari 27 kolom` dan `Subtotal otomatis` `80 / 80` (jumlah kolom mengikuti ERD). Sebelum `TODO` diisi, ERD yang lengkap mendapat `12 dari 27 kolom` dan subtotal `69 / 80`: hanya `BRANCHES` dan `CUSTOMERS` yang sudah cocok.
