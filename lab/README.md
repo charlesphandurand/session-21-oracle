@@ -8,7 +8,7 @@ Satu repo per group. Nama group ditulis huruf kecil tanpa spasi (mis. `garuda`),
 
 | Langkah | Yang dikerjakan | Menit |
 | --- | --- | --- |
-| Skenario, contoh bentuk, rubrik | Baca skenario, lihat contoh ERD, baca rubrik di slide | 7 |
+| Deck ide, skenario, rubrik | Pilih ide dari deck Rekomendasi Ide (3), baca skenario dan rubrik di slide (2) | 5 |
 | L.0 Repo group | Buat repo dari template, undang anggota, semua clone | 3 |
 | L.1 Starter dan daftar perubahan | Salin `starter/docs/` ke `docs/`, cocokkan ERD starter dengan backlog MVP, tulis perubahan | 3 |
 | L.2 ERD group | Sesuaikan `docs/erd.drawio.png` dengan langkah 3.1-3.2, catat di `docs/starter-changes.md` | 13 |
