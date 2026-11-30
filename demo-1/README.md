@@ -23,7 +23,7 @@ Yang harus terlihat: `Docker version 29...`, dan satu baris image `container-reg
 Ganti `ISI_PASSWORD_ADMIN` dengan password admin database buatan sendiri: minimal 8 karakter, campur huruf besar, huruf kecil, dan angka, tanpa simbol. Catat password ini.
 
 ```bash
-docker run -d --name oracle-alp -p 1521:1521 -e ORACLE_PWD=ISI_PASSWORD_ADMIN -v oracle-alp-data:/opt/oracle/oradata container-registry.oracle.com/database/free:23.26.4.0-lite
+docker run -d --name oracle-alp -p 1521:1521 -e ORACLE_PWD=belajar -v oracle-alp-data:/opt/oracle/oradata container-registry.oracle.com/database/free:23.26.4.0-lite
 ```
 
 | Bagian perintah | Artinya |
